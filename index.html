@@ -665,8 +665,8 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
     [].forEach.call(it.el.querySelectorAll(PARTS),function(e){
       if(!e.offsetWidth||!e.offsetHeight||(text&&e.tagName==='IMG')) return;
       if(it.subs&&it.subs.some(function(s){return s.el.contains(e)})) return;
-      // bare: the questions alone, as if every answer were closed
-      if(bare&&e.closest('.faq>div')&&e.tagName!=='SUMMARY') return;
+      // bare: without the answers' reserved room (a closed answer is still measured, so nothing moves)
+      if(bare&&e.matches('.faq>div')) return;
       var p=rel(e,base), x=p[0]-o[0], y=p[1]-o[1], w=e.offsetWidth;
       // a tablet held upright: the column is far wider than its lines, so the lines are what gets centred
       if(tight&&INK.test(e.tagName)){ var k=ink(e); if(k){ x+=k[0]; w=k[1]; } }
@@ -692,7 +692,8 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
   function layout(){
     W=root.clientWidth||innerWidth; H=innerHeight; STEP=Math.round(H*.85); tight=W>=700&&W<=880;
     list.forEach(function(it){ it.el.style.transform='none'; it.tf='none'; it.el.style.clipPath='none'; });
-    faqRoom();
+    // wide screens are placed as before (below); a narrower slice is fitted to the room
+    if(W>880){ var fb=document.querySelector('.faq>div'); if(fb) fb.style.minHeight=''; } else faqRoom();
     // on a phone the hub sits further out, so a slice turns by less and its neighbours stay out of the way
     D=Math.round(W<700?H*1.1:Math.max(W*.25,H*.6));
     var w=document.querySelector('main .wrap'), XL=w?w.getBoundingClientRect().left+Math.min(parseFloat(getComputedStyle(w).paddingLeft)||0,64):W*.05;
@@ -711,8 +712,6 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
         it.x=it.el.getBoundingClientRect().left;
         var c=content(it,true,true), hh=(c.b-c.t)/2, xl=it.x+c.l, cy=(c.t+c.b)/2;
         common=Math.min(common,(W/2-m)/(W/2-xl),(W/2-m)/(right-W/2),(H*.8)/(2*hh));
-        // the answers' room only has to fit on the screen
-        var room=content(it,true); if(room.b>c.b) common=Math.min(common,(H-24)/(room.b-room.t));
         // each piece against the spokes where it stands: the narrow label at the left edge, the taller text further in
         [].forEach.call(it.el.querySelectorAll('h2,p,summary,.tate'),function(e){
           if(!e.offsetHeight) return;
@@ -741,9 +740,7 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
       it.s=Math.max(.3,s);
       if(rows.indexOf(it)>=0){
         it.s=common; it.cx=W/2-it.x; it.dx=0;
-        // centred on the questions, lifted only as far as the longest answer needs to stay on screen
         var c0=content(it,false,true); it.cy=(c0.t+c0.b)/2;
-        var ob=(c.b-it.cy)*it.s-(H/2-12); if(ob>0) it.cy+=ob/it.s;
       }
       it.t=Math.round(H/2-it.cy);
       if(it.kind==='sub'){ var o=rel(it.el,it.parent.el); it.ox=o[0]; it.oy=o[1]; }
