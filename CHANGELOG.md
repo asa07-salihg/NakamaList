@@ -1,3 +1,17 @@
+## 1.9.1
+**Your year in review**
+
+- From December 24 to January 31, Profile has a Wrap-Up card under your achievements. It opens your year in anime and manga: how much you watched and read, how it went, your average score, your top titles, hot takes (titles you scored 2 or more points under the average), what took the most time, your quickest binges and, for anime, the four seasons of the year and how many of their new TV series you saw.
+- In December the page shows the year so far and follows your list as it changes. In January it shows the year that just ended. The figures are worked out from your list, so they can differ a little from MyAnimeList's own.
+- From December 31, a link opens your full Wrap-Up on MyAnimeList in the browser, where you are signed in. With only AniList linked, the page is made from your AniList list.
+- It also has your genre bias (the genres you leaned into compared with what aired that year, and the ones you stayed away from), the voice actors, authors and studios you came across most, and your quickest binges (with AniList linked, worked out from your AniList history when your list has no dates).
+- The achievements you unlocked during the year are shown in gold; tap one to open it.
+- Share your recap card as an image, straight to Reddit, X, WhatsApp, Telegram or Facebook, or anywhere else.
+- A notification tells you when your Wrap-Up is ready.
+- On a TV or a controller, Left and Right move through each page and OK opens what is picked.
+- Profile: tap a row under Anime Type or Manga Format to open My List on that type. My List's type menu now has every MyAnimeList type.
+- A list from AniList now tells manhwa and manhua apart from manga, as MyAnimeList does.
+
 ## 1.9.0
 **Widgets, reviews as written, and safer sign-in**
 
