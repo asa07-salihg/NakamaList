@@ -658,13 +658,15 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
     }
     return r>l?[l-box.left,r-l]:null;
   }
-  var PARTS='img,h1,h2,p,summary,figcaption,.tate,.badge,.more,.share a,.share button,.f-links a,.copy';
+  var PARTS='img,h1,h2,p,summary,figcaption,.tate,.badge,.more,.share a,.share button,.f-links a,.copy,.faq>div';
   var INK=/^(H1|H2|P|SUMMARY|FIGCAPTION)$/, tight=false, sayW=[], sayI=-1, sayR=-1;
-  function content(it,text){
+  function content(it,text,bare){
     var base=it.kind==='sub'?it.parent.el:it.el, o=it.kind==='sub'?rel(it.el,base):[0,0], l=1e9,t=1e9,r=-1e9,b=-1e9;
     [].forEach.call(it.el.querySelectorAll(PARTS),function(e){
       if(!e.offsetWidth||!e.offsetHeight||(text&&e.tagName==='IMG')) return;
       if(it.subs&&it.subs.some(function(s){return s.el.contains(e)})) return;
+      // bare: the questions alone, as if every answer were closed
+      if(bare&&e.closest('.faq>div')&&e.tagName!=='SUMMARY') return;
       var p=rel(e,base), x=p[0]-o[0], y=p[1]-o[1], w=e.offsetWidth;
       // a tablet held upright: the column is far wider than its lines, so the lines are what gets centred
       if(tight&&INK.test(e.tagName)){ var k=ink(e); if(k){ x+=k[0]; w=k[1]; } }
@@ -673,9 +675,24 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
     if(l>r){ l=0; t=0; r=it.el.offsetWidth; b=it.el.offsetHeight; }
     return {l:l,t:t,r:r,b:b};
   }
+  // the answers keep room for the longest one, so opening or closing one never resizes the slice
+  function faqRoom(){
+    var box=document.querySelector('.faq>div'); if(!box) return; box.style.minHeight='';
+    var sum=0, extra=0;
+    [].forEach.call(box.querySelectorAll('details'),function(d){
+      var h=[false,true].map(function(o){
+        var c=d.cloneNode(true); c.removeAttribute('name'); c.open=o;
+        c.style.cssText='position:absolute;visibility:hidden;width:'+d.offsetWidth+'px';
+        box.appendChild(c); var v=c.offsetHeight; box.removeChild(c); return v;
+      });
+      sum+=h[0]; extra=Math.max(extra,h[1]-h[0]);
+    });
+    box.style.minHeight=Math.ceil(sum+extra)+'px';
+  }
   function layout(){
     W=root.clientWidth||innerWidth; H=innerHeight; STEP=Math.round(H*.85); tight=W>=700&&W<=880;
     list.forEach(function(it){ it.el.style.transform='none'; it.tf='none'; it.el.style.clipPath='none'; });
+    faqRoom();
     // on a phone the hub sits further out, so a slice turns by less and its neighbours stay out of the way
     D=Math.round(W<700?H*1.1:Math.max(W*.25,H*.6));
     var w=document.querySelector('main .wrap'), XL=w?w.getBoundingClientRect().left+Math.min(parseFloat(getComputedStyle(w).paddingLeft)||0,64):W*.05;
@@ -692,8 +709,10 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
       var wr=w.getBoundingClientRect(), right=wr.right-Math.min(parseFloat(getComputedStyle(w).paddingRight)||0,64);
       rows.forEach(function(it){
         it.x=it.el.getBoundingClientRect().left;
-        var c=content(it,true), hh=(c.b-c.t)/2, xl=it.x+c.l, cy=(c.t+c.b)/2;
+        var c=content(it,true,true), hh=(c.b-c.t)/2, xl=it.x+c.l, cy=(c.t+c.b)/2;
         common=Math.min(common,(W/2-m)/(W/2-xl),(W/2-m)/(right-W/2),(H*.8)/(2*hh));
+        // the answers' room only has to fit on the screen
+        var room=content(it,true); if(room.b>c.b) common=Math.min(common,(H-24)/(room.b-room.t));
         // each piece against the spokes where it stands: the narrow label at the left edge, the taller text further in
         [].forEach.call(it.el.querySelectorAll('h2,p,summary,.tate'),function(e){
           if(!e.offsetHeight) return;
@@ -720,7 +739,12 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
       it.cx=(c.l+c.r)/2; it.cy=(c.t+c.b)/2; it.dx=W/2-(it.x+it.cx);
       var X=W/2, s=Math.min(big,(H*.86)/(2*hh),(W/2-m)/hw,((D+X)*T-14)/(hh+hw*T));
       it.s=Math.max(.3,s);
-      if(rows.indexOf(it)>=0){ it.s=common; it.cx=W/2-it.x; it.dx=0; }
+      if(rows.indexOf(it)>=0){
+        it.s=common; it.cx=W/2-it.x; it.dx=0;
+        // centred on the questions, lifted only as far as the longest answer needs to stay on screen
+        var c0=content(it,false,true); it.cy=(c0.t+c0.b)/2;
+        var ob=(c.b-it.cy)*it.s-(H/2-12); if(ob>0) it.cy+=ob/it.s;
+      }
       it.t=Math.round(H/2-it.cy);
       if(it.kind==='sub'){ var o=rel(it.el,it.parent.el); it.ox=o[0]; it.oy=o[1]; }
     });
@@ -815,6 +839,7 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
   function off(){
     list.forEach(function(it){ var s=it.el.style; s.transform=''; s.top=''; s.clipPath=''; s.visibility=''; s.willChange=''; it.el.classList.remove('clock-sub'); });
     [].forEach.call(document.querySelectorAll('.row .tate'),function(t){ t.style.marginTop=''; });
+    var fb=document.querySelector('.faq>div'); if(fb) fb.style.minHeight='';
     root.style.removeProperty('--clock-pw');
     main.style.removeProperty('--clock-h'); root.classList.remove('clock','clock-on','clock-moving'); list=[]; near=null; points();
   }
@@ -874,8 +899,6 @@ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u)
   function reveal(){ if(shown) return; shown=true; relayout(); show(); }
   if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(function(){ if(shown) relayout(); else reveal(); }); setTimeout(reveal,500); } else reveal();
   addEventListener('load',relayout);
-  // an answer opened or closed changes the slice's height
-  document.addEventListener('toggle',function(e){ if(e.target.closest&&e.target.closest('.faq')) relayout(); },true);
 })();
 </script>
 </body>
