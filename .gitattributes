@@ -11,6 +11,8 @@
 # Binary - never touch these.
 *.png  binary
 *.webp binary
+*.avif binary
+*.woff2 binary
 *.jpg  binary
 *.jpeg binary
 *.gif  binary

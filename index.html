@@ -18,8 +18,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <link rel="canonical" href="https://asa07-salihg.github.io/NakamaList/"/>
   <link rel="icon" href="assets/icon-256.webp" type="image/webp"/>
-  <link rel="icon" href="assets/nakamalist_icon_rounded.png" sizes="any"/>
-  <link rel="apple-touch-icon" href="assets/nakamalist_icon_rounded.png"/>
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png"/>
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
 
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="NakamaList"/>
@@ -40,10 +40,15 @@
   <meta name="twitter:image" content="https://asa07-salihg.github.io/NakamaList/assets/og-card.png"/>
   <meta name="twitter:image:alt" content="NakamaList: track anime and manga with your friends"/>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Shippori+Mincho+B1:wght@700;800&display=swap"/>
+  <link rel="preload" href="assets/fonts/roboto-400.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="assets/fonts/mincho-700.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="assets/fonts/mincho-800-ja.woff2" as="font" type="font/woff2" crossorigin/>
   <style>
+    /* the page's own fonts, cut down to the characters it uses (a new character needs a new cut) */
+    @font-face{font-family:Roboto;font-weight:400;font-display:swap;src:url(assets/fonts/roboto-400.woff2) format("woff2")}
+    @font-face{font-family:Roboto;font-weight:500;font-display:swap;src:url(assets/fonts/roboto-500.woff2) format("woff2")}
+    @font-face{font-family:"Shippori Mincho B1";font-weight:700;font-display:swap;src:url(assets/fonts/mincho-700.woff2) format("woff2")}
+    @font-face{font-family:"Shippori Mincho B1";font-weight:800;font-display:swap;src:url(assets/fonts/mincho-800-ja.woff2) format("woff2")}
     :root{
       --washi:#111015; --washi-2:#18171e; --sumi:#eceaf1; --sumi-2:#a39fae; --frame:#2e2b37;
       --fuji:#8b6cff; --fuji-ink:#a58fff; --rule:#2e2b37;
@@ -65,6 +70,7 @@
     @supports (overflow:clip){body{overflow-x:clip}}
     a{color:inherit}
     img{display:block;max-width:100%}
+    picture{display:contents}
     :focus-visible{outline:2px solid var(--fuji-ink);outline-offset:3px}
     ::selection{background:var(--fuji);color:#fff}
     .skip{position:absolute;left:-9999px;top:0;z-index:90;background:var(--sumi);color:var(--washi);padding:12px 18px}
@@ -157,7 +163,7 @@
     footer{position:relative;z-index:1;border-top:1px solid var(--rule)}
     .foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;padding-block:40px}
     .foot .secs{flex-basis:100%;gap:4px 16px;font-size:11.5px;letter-spacing:.02em;order:3;padding-top:4px}
-    .foot .secs a{color:#5f5a6a}
+    .foot .secs a{color:#827d8f}
     .foot .secs a:hover{color:var(--sumi-2)}
     .f-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13.5px;color:var(--sumi-2)}
     .f-links a{text-decoration:none}
@@ -282,7 +288,7 @@
       </div>
     </div>
     <div class="shots">
-      <div class="phone"><img src="assets/home.png" srcset="assets/home.webp 640w, assets/home-800.webp 800w, assets/home-1080.webp 1080w" sizes="(max-width:880px) 60vw, 268px" width="1080" height="2400" fetchpriority="high" decoding="async" alt="NakamaList, an unofficial MyAnimeList app for Android: home screen with new episodes and Continue Watching"/></div>
+      <div class="phone"><picture><source type="image/avif" srcset="assets/home.avif 640w, assets/home-800.avif 800w, assets/home-1080.avif 1080w" sizes="(max-width:880px) 60vw, 268px"/><img src="assets/home.png" srcset="assets/home.webp 640w, assets/home-800.webp 800w, assets/home-1080.webp 1080w" sizes="(max-width:880px) 60vw, 268px" width="1080" height="2400" fetchpriority="high" decoding="async" alt="NakamaList, an unofficial MyAnimeList app for Android: home screen with new episodes and Continue Watching"/></picture></div>
     </div>
   </section>
 
@@ -296,8 +302,8 @@
       <p>Anime and manga live in one list with your progress, scores and notes. Tap +1 after an episode and it updates everywhere in the app right away. Scores can be out of 10, out of 10 with decimals or out of 100, and titles can be in romaji or English.</p>
     </div>
     <div class="shots">
-      <div class="phone"><img src="assets/mylist.png" srcset="assets/mylist.webp 640w, assets/mylist-800.webp 800w, assets/mylist-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="My List in the NakamaList MyAnimeList app, tracking anime and manga with status tabs and scores"/></div>
-      <div class="phone"><img src="assets/home.png" srcset="assets/home.webp 640w, assets/home-800.webp 800w, assets/home-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="NakamaList home screen showing new episodes and the anime you are watching"/></div>
+      <div class="phone"><picture><source type="image/avif" srcset="assets/mylist.avif 640w, assets/mylist-800.avif 800w, assets/mylist-1080.avif 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px"/><img src="assets/mylist.png" srcset="assets/mylist.webp 640w, assets/mylist-800.webp 800w, assets/mylist-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="My List in the NakamaList MyAnimeList app, tracking anime and manga with status tabs and scores"/></picture></div>
+      <div class="phone"><picture><source type="image/avif" srcset="assets/home.avif 640w, assets/home-800.avif 800w, assets/home-1080.avif 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px"/><img src="assets/home.png" srcset="assets/home.webp 640w, assets/home-800.webp 800w, assets/home-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="NakamaList home screen showing new episodes and the anime you are watching"/></picture></div>
     </div>
   </section>
   <div class="alt">
@@ -309,8 +315,8 @@
         <p>Every title page also shows what your friends scored it, right next to your score.</p>
       </div>
       <div class="shots">
-        <div class="phone"><img src="assets/friends.png" srcset="assets/friends.webp 640w, assets/friends-800.webp 800w, assets/friends-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Friends activity feed in NakamaList, merging MyAnimeList and AniList friends in one place"/></div>
-        <div class="phone"><img src="assets/friendlist.png" srcset="assets/friendlist.webp 640w, assets/friendlist-800.webp 800w, assets/friendlist-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="A friend's anime list opened in NakamaList, with the same tabs as your own list"/></div>
+        <div class="phone"><picture><source type="image/avif" srcset="assets/friends.avif 640w, assets/friends-800.avif 800w, assets/friends-1080.avif 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px"/><img src="assets/friends.png" srcset="assets/friends.webp 640w, assets/friends-800.webp 800w, assets/friends-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Friends activity feed in NakamaList, merging MyAnimeList and AniList friends in one place"/></picture></div>
+        <div class="phone"><picture><source type="image/avif" srcset="assets/friendlist.avif 640w, assets/friendlist-800.avif 800w, assets/friendlist-1080.avif 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px"/><img src="assets/friendlist.png" srcset="assets/friendlist.webp 640w, assets/friendlist-800.webp 800w, assets/friendlist-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="A friend's anime list opened in NakamaList, with the same tabs as your own list"/></picture></div>
       </div>
     </section>
   </div>
@@ -321,8 +327,8 @@
       <p>Browse the official rankings, see what MyAnimeList recommends for you, or search the whole catalogue. Title pages have the synopsis, cast, staff and trailer. You can even play the opening and ending songs before you start a show.</p>
     </div>
     <div class="shots">
-      <div class="phone"><img src="assets/discover.png" srcset="assets/discover.webp 640w, assets/discover-800.webp 800w, assets/discover-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Discover screen in the NakamaList Android app with top anime rankings and recommendations"/></div>
-      <div class="phone"><img src="assets/detail.png" srcset="assets/detail.webp 640w, assets/detail-800.webp 800w, assets/detail-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Anime title page in NakamaList with synopsis, score, characters and Friend Scores"/></div>
+      <div class="phone"><picture><source type="image/avif" srcset="assets/discover.avif 640w, assets/discover-800.avif 800w, assets/discover-1080.avif 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px"/><img src="assets/discover.png" srcset="assets/discover.webp 640w, assets/discover-800.webp 800w, assets/discover-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Discover screen in the NakamaList Android app with top anime rankings and recommendations"/></picture></div>
+      <div class="phone"><picture><source type="image/avif" srcset="assets/detail.avif 640w, assets/detail-800.avif 800w, assets/detail-1080.avif 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px"/><img src="assets/detail.png" srcset="assets/detail.webp 640w, assets/detail-800.webp 800w, assets/detail-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Anime title page in NakamaList with synopsis, score, characters and Friend Scores"/></picture></div>
     </div>
   </section>
   <div class="alt">
@@ -334,7 +340,7 @@
         <p>If something you&rsquo;re watching is still airing, you get a notification when the new episode is out.</p>
       </div>
       <div class="shots one">
-        <div class="phone"><img src="assets/seasonal.png" srcset="assets/seasonal.webp 640w, assets/seasonal-800.webp 800w, assets/seasonal-1080.webp 1080w" sizes="(max-width:880px) 60vw, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Seasonal anime chart in NakamaList showing this season as a grid of posters"/></div>
+        <div class="phone"><picture><source type="image/avif" srcset="assets/seasonal.avif 640w, assets/seasonal-800.avif 800w, assets/seasonal-1080.avif 1080w" sizes="(max-width:880px) 60vw, 268px"/><img src="assets/seasonal.png" srcset="assets/seasonal.webp 640w, assets/seasonal-800.webp 800w, assets/seasonal-1080.webp 1080w" sizes="(max-width:880px) 60vw, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Seasonal anime chart in NakamaList showing this season as a grid of posters"/></picture></div>
       </div>
     </section>
   </div>
@@ -345,8 +351,8 @@
       <p>MyAnimeList news opens right in the app, and new anime announcements get their own tag. The forums are here too. Every episode links to its discussion thread.</p>
     </div>
     <div class="shots">
-      <div class="phone"><img src="assets/news.png" srcset="assets/news.webp 640w, assets/news-800.webp 800w, assets/news-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="MyAnimeList anime news shown as cards in the NakamaList app"/></div>
-      <div class="phone"><img src="assets/news-article.png" srcset="assets/news-article.webp 640w, assets/news-article-800.webp 800w, assets/news-article-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="An anime news article open in the NakamaList in-app reader"/></div>
+      <div class="phone"><picture><source type="image/avif" srcset="assets/news.avif 640w, assets/news-800.avif 800w, assets/news-1080.avif 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px"/><img src="assets/news.png" srcset="assets/news.webp 640w, assets/news-800.webp 800w, assets/news-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="MyAnimeList anime news shown as cards in the NakamaList app"/></picture></div>
+      <div class="phone"><picture><source type="image/avif" srcset="assets/news-article.avif 640w, assets/news-article-800.avif 800w, assets/news-article-1080.avif 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px"/><img src="assets/news-article.png" srcset="assets/news-article.webp 640w, assets/news-article-800.webp 800w, assets/news-article-1080.webp 1080w" sizes="(max-width:357px) 150px, (max-width:547px) 42vw, (max-width:880px) 230px, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="An anime news article open in the NakamaList in-app reader"/></picture></div>
     </div>
   </section>
   <div class="alt">
@@ -357,7 +363,7 @@
         <p>Days watched, chapters read, your mean score and how your list splits by status, for anime and manga separately. There are charts for the genres you watch most, and achievements that unlock as your list grows.</p>
       </div>
       <div class="shots one">
-        <div class="phone"><img src="assets/profile.png" srcset="assets/profile.webp 640w, assets/profile-800.webp 800w, assets/profile-1080.webp 1080w" sizes="(max-width:880px) 60vw, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Profile screen in NakamaList with anime and manga statistics and score distribution"/></div>
+        <div class="phone"><picture><source type="image/avif" srcset="assets/profile.avif 640w, assets/profile-800.avif 800w, assets/profile-1080.avif 1080w" sizes="(max-width:880px) 60vw, 268px"/><img src="assets/profile.png" srcset="assets/profile.webp 640w, assets/profile-800.webp 800w, assets/profile-1080.webp 1080w" sizes="(max-width:880px) 60vw, 268px" width="1080" height="2400" loading="lazy" decoding="async" alt="Profile screen in NakamaList with anime and manga statistics and score distribution"/></picture></div>
       </div>
     </section>
   </div>
@@ -369,12 +375,12 @@
         <p>On a tablet the app uses the whole screen in landscape. On Android TV and Google TV you can do everything with the remote.</p>
         <p>It&rsquo;s translated into 56 languages, right-to-left ones included, and has a pure black theme and home-screen widgets for what you&rsquo;re watching and reading.</p>
       </div>
-      <div class="tab"><img src="assets/tablet-home.png" srcset="assets/tablet-home-1024.webp 1024w, assets/tablet-home.webp 1280w, assets/tablet-home-1920.webp 1920w" sizes="(max-width:880px) 90vw, 1100px" width="2560" height="1600" loading="lazy" decoding="async" alt="NakamaList MyAnimeList app on an Android tablet: home screen in landscape"/></div>
+      <div class="tab"><picture><source type="image/avif" srcset="assets/tablet-home-1024.avif 1024w, assets/tablet-home.avif 1280w, assets/tablet-home-1920.avif 1920w" sizes="(max-width:880px) 90vw, 1100px"/><img src="assets/tablet-home.png" srcset="assets/tablet-home-1024.webp 1024w, assets/tablet-home.webp 1280w, assets/tablet-home-1920.webp 1920w" sizes="(max-width:880px) 90vw, 1100px" width="2560" height="1600" loading="lazy" decoding="async" alt="NakamaList MyAnimeList app on an Android tablet: home screen in landscape"/></picture></div>
     </div>
     <div class="tabs3">
-      <figure><div class="tab"><img src="assets/tablet-mylist.png" srcset="assets/tablet-mylist-1024.webp 1024w, assets/tablet-mylist.webp 1280w, assets/tablet-mylist-1920.webp 1920w" sizes="(max-width:880px) 90vw, 380px" width="2560" height="1600" loading="lazy" decoding="async" alt="My List in NakamaList on an Android tablet, with the list and a title side by side"/></div><figcaption>My List</figcaption></figure>
-      <figure><div class="tab"><img src="assets/tablet-detail.png" srcset="assets/tablet-detail-1024.webp 1024w, assets/tablet-detail.webp 1280w, assets/tablet-detail-1920.webp 1920w" sizes="(max-width:880px) 90vw, 380px" width="2560" height="1600" loading="lazy" decoding="async" alt="Anime title page in NakamaList on an Android tablet across two panes"/></div><figcaption>Title page</figcaption></figure>
-      <figure><div class="tab"><img src="assets/tablet-seasonal.png" srcset="assets/tablet-seasonal-1024.webp 1024w, assets/tablet-seasonal.webp 1280w, assets/tablet-seasonal-1920.webp 1920w" sizes="(max-width:880px) 90vw, 380px" width="2560" height="1600" loading="lazy" decoding="async" alt="Seasonal anime chart in NakamaList on an Android tablet as a wide grid of posters"/></div><figcaption>Seasonal chart</figcaption></figure>
+      <figure><div class="tab"><picture><source type="image/avif" srcset="assets/tablet-mylist-1024.avif 1024w, assets/tablet-mylist.avif 1280w, assets/tablet-mylist-1920.avif 1920w" sizes="(max-width:880px) 90vw, 380px"/><img src="assets/tablet-mylist.png" srcset="assets/tablet-mylist-1024.webp 1024w, assets/tablet-mylist.webp 1280w, assets/tablet-mylist-1920.webp 1920w" sizes="(max-width:880px) 90vw, 380px" width="2560" height="1600" loading="lazy" decoding="async" alt="My List in NakamaList on an Android tablet, with the list and a title side by side"/></picture></div><figcaption>My List</figcaption></figure>
+      <figure><div class="tab"><picture><source type="image/avif" srcset="assets/tablet-detail-1024.avif 1024w, assets/tablet-detail.avif 1280w, assets/tablet-detail-1920.avif 1920w" sizes="(max-width:880px) 90vw, 380px"/><img src="assets/tablet-detail.png" srcset="assets/tablet-detail-1024.webp 1024w, assets/tablet-detail.webp 1280w, assets/tablet-detail-1920.webp 1920w" sizes="(max-width:880px) 90vw, 380px" width="2560" height="1600" loading="lazy" decoding="async" alt="Anime title page in NakamaList on an Android tablet across two panes"/></picture></div><figcaption>Title page</figcaption></figure>
+      <figure><div class="tab"><picture><source type="image/avif" srcset="assets/tablet-seasonal-1024.avif 1024w, assets/tablet-seasonal.avif 1280w, assets/tablet-seasonal-1920.avif 1920w" sizes="(max-width:880px) 90vw, 380px"/><img src="assets/tablet-seasonal.png" srcset="assets/tablet-seasonal-1024.webp 1024w, assets/tablet-seasonal.webp 1280w, assets/tablet-seasonal-1920.webp 1920w" sizes="(max-width:880px) 90vw, 380px" width="2560" height="1600" loading="lazy" decoding="async" alt="Seasonal anime chart in NakamaList on an Android tablet as a wide grid of posters"/></picture></div><figcaption>Seasonal chart</figcaption></figure>
     </div>
   </section>
 
@@ -460,7 +466,7 @@
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     var px=-9999, py=-9999, tx=-9999, ty=-9999, t=0, scroll=0, running=true;
     // a phone draws the lines every other frame, at the same speed, at 1.5x at most and without following the finger
-    var slow=matchMedia('(pointer: coarse)').matches, odd=false;
+    var slow=matchMedia('(pointer: coarse)').matches, odd=false, was=0, gapMs=16.7;
     function size(){ W=innerWidth; H=innerHeight; dpr=slow?Math.min(dpr0,1.5,Math.sqrt(22e5/(W*H))):dpr0; c.width=W*dpr; c.height=H*dpr; c.style.width=W+'px'; c.style.height=H+'px'; g.setTransform(dpr,0,0,dpr,0,0); }
     function draw(){
       g.clearRect(0,0,W,H);
@@ -479,11 +485,15 @@
       }
     }
     var raf=0;
-    function frame(){
+    function frame(now){
       raf=0;
       if(!running) return;
-      if(slow&&(odd=!odd)){ raf=requestAnimationFrame(frame); return; }
-      var k=slow?2:1;
+      // a fast screen (120, 144 Hz) skips every other frame too: same speed, half the drawing
+      if(now&&was&&now-was<100) gapMs+=(now-was-gapMs)*.05;
+      was=now||0;
+      var half=slow||gapMs<10;
+      if(half&&(odd=!odd)){ raf=requestAnimationFrame(frame); return; }
+      var k=half?2:1;
       px+=(tx-px)*.08*k; py+=(ty-py)*.08*k; t+=.016*k;
       draw(); raf=requestAnimationFrame(frame);
     }
