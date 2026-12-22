@@ -1,3 +1,13 @@
+## 1.9.2
+**A tidier Settings, and less work in the background**
+
+- Settings opens on one short page: your account, then a row per category that shows what it is set to now. Each category has its own page, and every setting is still there. Clearing the cache and the backups are together under Backup and storage.
+- 24 accent colors instead of 8, on a clock with two rings: tap a color, or take the hand and turn it. The introduction and Settings use the same one. With a D-pad, Left and Right turn the hand and OK changes the ring.
+- Logging out of MyAnimeList or AniList asks first.
+- On a TV and on handhelds with two screens, the app rests while nothing on screen is moving. It used to keep working on a still page.
+- The app opens with less to do: your list is read once instead of several times, and sorting the news takes a fraction of the time.
+- Logging out clears the list and profile kept on the device. Signing in with another account soon after could show the previous account's list for up to an hour.
+
 ## 1.9.1
 **Your year in review**
 
