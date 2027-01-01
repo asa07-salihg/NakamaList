@@ -1,3 +1,14 @@
+## 1.9.3
+**A new look for your Wrap-Up**
+
+- The Wrap-Up follows MyAnimeList's 2026 design: the night behind the pages turns into a sunrise as you go, with new icons, stars and cards, and a new recap card to share or save to your gallery.
+- Monthly watch streaks: the titles you started, the episodes you watched and the titles you completed, month by month. Tap a month to see them. Manga has the same for chapters.
+- See how the year compares with the one before, in days and in completed titles.
+- Most time spent counts a series' seasons together. A tough critic shows the five titles you liked less than everyone else did.
+- Manga has a last look at your habits, with the magazines you read most.
+- With AniList linked, a title without dates counts for the year you watched it in, not the year you last changed it.
+- Fixed: the link to your Wrap-Up on MyAnimeList did not show up, and the voice actors could be missing.
+
 ## 1.9.2
 **A tidier Settings, and less work in the background**
 
